@@ -4,6 +4,9 @@ import ap1.paul.huayhua.model.Product;
 import ap1.paul.huayhua.repository.ProductRepository;
 import ap1.paul.huayhua.service.ProductService;
 import lombok.extern.slf4j.Slf4j;
+
+import java.time.LocalDateTime;
+
 import org.springframework.stereotype.Service;
 import reactor.core.publisher.Flux;
 import reactor.core.publisher.Mono;
@@ -30,6 +33,8 @@ public class ProductServiceImpl implements ProductService {
 
     @Override
     public Mono<Product> save(Product product) {
+        product.setAvailable(true);
+        product.setCreatedAt(LocalDateTime.now());
         return repository.save(product);
     }
 
